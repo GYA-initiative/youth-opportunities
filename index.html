@@ -1,50 +1,39 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/png;base64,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"><title>Opportunity Hub | مجتمع يساعد الشباب في المنح والوظائف</title>
-<meta name="description" content="مجتمع لمساعدة الشباب والبنات في المنح الدراسية والفرص الوظيفية. اسأل وهيجيلك رد من المشرفين.">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3"></head><body>
-<header class="top"><div class="wrap"><a class="logo" href="./"><span class="lg"></span> Opportunity Hub</a><button class="btn ghost sm" onclick="go('login')">تسجيل الدخول</button></div></header>
-<main class="wrap">
-<section class="hero"><h1>اسأل عن <b>المنح</b> و<b>الوظائف</b><br>وإحنا معاك خطوة بخطوة</h1>
-<p>سجّل وابعت سؤالك، والردود بتيجي من ناس اتقبلوا فعلًا، عدّوا بالمراحل بنفسهم وجرّبوها.</p>
-<button class="btn" onclick="go('signup')" style="padding:13px 34px;font-size:17px">انضم الآن</button></section>
-<div class="secs"><div class="sec boys"><h3>قسم الشباب</h3><p>مساحة للشباب، يسألوا ويردّ عليهم مشرفين.</p></div><div class="sec girls"><h3>قسم البنات</h3><p>مساحة خاصة بالبنات، أسئلتها وردودها مش بتظهر لحد برّه القسم.</p></div></div>
-<div class="authcard" id="auth">
-<div class="tabs"><button id="tl" class="on" onclick="go('login')">دخول</button><button id="ts" onclick="go('signup')">حساب جديد</button></div>
-<form id="fl" onsubmit="return login(event)">
-<label class="f">الإيميل</label><input type="email" id="le" required autocomplete="email" dir="ltr">
-<label class="f">كلمة السر</label><input type="password" id="lp" required autocomplete="current-password" dir="ltr">
-<button class="btn full" id="lb">دخول</button></form>
-<form id="fs" onsubmit="return signup(event)" style="display:none">
-<label class="f">الاسم الثلاثي</label><input id="sn" required maxlength="60" autocomplete="name" placeholder="الاسم الأول والثاني والثالث">
-<label class="f">أنت</label><div class="gender"><label class="boy" id="gb"><input type="radio" name="g" value="boy" required>شاب</label><label class="girl" id="gg"><input type="radio" name="g" value="girl">بنت</label></div>
-<div class="row2"><div><label class="f">السن</label><input type="number" id="sa" min="10" max="60" inputmode="numeric" required></div><div><label class="f">المحافظة</label><input id="sg" maxlength="40" placeholder="مثال: الدقهلية"></div></div>
-<label class="f">رقم الموبايل (مع رمز الدولة)</label><input type="tel" id="sph" required dir="ltr" inputmode="tel" autocomplete="tel" placeholder="+201012345678" pattern="\+[0-9]{8,15}" title="اكتب الرقم برمز الدولة، مثال: +201012345678">
-<label class="f">الإيميل</label><input type="email" id="se" required dir="ltr" autocomplete="email">
-<label class="f">كلمة السر (6 حروف على الأقل)</label><input type="password" id="sp" required minlength="6" dir="ltr" autocomplete="new-password">
-<button class="btn full" id="sb">إنشاء الحساب</button>
-<div class="warn" role="alert"><span class="bang">‼️</span><p><b>تحذير:</b> لو دخلت كشاب على إنك بنت، أو دخلت كبنت على إنك شاب، هيتم اتخاذ إجراءات مش حلوة ضدك.</p></div>
-<p class="note">بتدخل تلقائيًا على قسمك حسب اختيارك.</p></form>
-<div class="msg" id="m"></div></div>
-</main><footer>Opportunity Hub · مجتمع لمساعدة الشباب</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="common.js?v=3"></script>
-<script>
-function go(w){const l=w==='login';$('#fl').style.display=l?'':'none';$('#fs').style.display=l?'none':'';$('#tl').classList.toggle('on',l);$('#ts').classList.toggle('on',!l);$('#m').className='msg';$('#auth').scrollIntoView({behavior:'smooth',block:'center'})}
-$$('input[name=g]').forEach(r=>r.onchange=()=>{$('#gb').classList.toggle('on',r.value==='boy'&&r.checked);$('#gg').classList.toggle('on',r.value==='girl'&&r.checked)});
-function say(t,ok){const m=$('#m');m.textContent=t;m.className='msg '+(ok?'ok':'err')}
-async function route(){const {data:{session}}=await sb.auth.getSession();if(!session)return;
- const [{data:p},{data:s}]=await Promise.all([sb.from('yc_profiles').select('id').eq('id',session.user.id).maybeSingle(),sb.from('yc_staff').select('scope').eq('user_id',session.user.id).maybeSingle()]);
- location.href=(s&&!p)?'admin.html':'app.html'}
-async function login(e){e.preventDefault();const b=$('#lb');b.disabled=true;
- const {error}=await sb.auth.signInWithPassword({email:$('#le').value.trim(),password:$('#lp').value});
- if(error){say(errAr(error));b.disabled=false;return false}await route();return false}
-async function signup(e){e.preventDefault();const b=$('#sb');b.disabled=true;
- const g=$('input[name=g]:checked');if(!g){say('اختار شاب أو بنت');b.disabled=false;return false}
- const nm=$('#sn').value.trim().split(/\s+/).filter(Boolean);if(nm.length<3){say('اكتب اسمك الثلاثي');b.disabled=false;return false}
- const ph=$('#sph').value.replace(/[\s-]/g,'');if(!/^\+[0-9]{8,15}$/.test(ph)){say('اكتب رقمك برمز الدولة، مثال: +201012345678');b.disabled=false;return false}
- const {data,error}=await sb.auth.signUp({email:$('#se').value.trim(),password:$('#sp').value,options:{data:{yc_name:nm.join(' '),yc_gender:g.value,yc_age:$('#sa').value,yc_gov:$('#sg').value.trim(),yc_phone:ph}}});
- if(error){say(errAr(error));b.disabled=false;return false}
- if(!data.session){say('تم إنشاء الحساب. سجّل الدخول.',true);go('login');b.disabled=false;return false}
- location.href='app.html';return false}
-route();
-</script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102f55">
+<meta name="description" content="Opportunity Hub مجتمع المنح الدراسية والفرص التعليمية والتطوع والكورسات والمشروعات.">
+<title>OPPORTUNITY HUB | فرصتك تستحق أن تُكتشف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="site4.css">
+</head>
+<body>
+<div class="bg-mark" aria-hidden="true"></div>
+<header class="topbar"><a class="brand" href="#"><img src="logo.svg" alt="Opportunity Hub"><span><b>OPPORTUNITY HUB</b><small>OPPORTUNITIES · COURSES · SCHOLARSHIPS</small></span></a><nav id="mainNav" class="nav"><button data-view="home" class="nav-link active">الرئيسية</button><button data-view="questions" class="nav-link">الأسئلة</button><a href="admin.html" id="adminLink" class="nav-link admin-nav hidden">لوحة الإدارة</a></nav><div class="top-actions"><span id="userChip" class="user-chip hidden"></span><button id="logoutBtn" class="btn btn-outline hidden">تسجيل الخروج</button><button id="loginNav" class="btn btn-primary">تسجيل الدخول</button></div><button id="menuBtn" class="menu-btn" aria-label="القائمة"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
+<main>
+<section id="authView" class="auth-layout">
+ <div class="hero-panel"><div class="hero-globe"></div><div class="hero-copy"><span class="eyebrow">YOUR NEXT OPPORTUNITY STARTS HERE</span><h1>فرصتك تستحق<br><em>أن تُكتشف.</em></h1><p>مجتمع للمنح الدراسية والفرص التعليمية، يجمع الطلاب بالمعلومات والإجابات والدعم في مكان واحد.</p><div class="hero-pills"><span>المنح الدراسية</span><span>الكورسات</span><span>التطوعات</span><span>المشروعات</span></div></div><div class="hero-footer">LEARN · EXPLORE · GROW</div></div>
+ <div class="auth-card"><div class="auth-logo"><img src="logo.svg" alt="شعار Opportunity Hub"></div><div class="auth-tabs"><button id="signupTab" class="selected">إنشاء حساب</button><button id="signinTab">تسجيل الدخول</button></div>
+ <form id="signupForm" class="form-stack"><h2>انضم إلى المجتمع</h2><p class="muted">أنشئ حسابك للوصول إلى مجتمع Opportunity Hub.</p><label>الاسم الكامل<input name="name" autocomplete="name" required minlength="3" placeholder="اكتب اسمك بالكامل"></label><label>المحافظة<select name="governorate" required><option value="">اختر المحافظة</option><option>القاهرة</option><option>الجيزة</option><option>القليوبية</option><option>الإسكندرية</option><option>البحيرة</option><option>مطروح</option><option>الدقهلية</option><option>الشرقية</option><option>الغربية</option><option>المنوفية</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>بني سويف</option><option>الفيوم</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>الوادي الجديد</option></select></label><label>رقم الهاتف<input name="phone" type="tel" inputmode="tel" required pattern="[0-9+() -]{8,20}" placeholder="01xxxxxxxxx"></label><label>النوع<select name="gender" required><option value="">اختر النوع</option><option value="boy">ذكر</option><option value="girl">أنثى</option></select></label><label>البريد الإلكتروني<input name="email" type="email" autocomplete="email" required placeholder="name@example.com"></label><label>كلمة المرور<input name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="8 أحرف على الأقل"></label><button class="btn btn-green full" type="submit">إنشاء الحساب <span>←</span></button><p class="form-note">بإنشاء الحساب، أنت توافق على استخدام بياناتك لتشغيل الخدمة والتواصل بشأن أسئلتك.</p></form>
+ <form id="signinForm" class="form-stack hidden"><h2>مرحبًا بعودتك</h2><p class="muted">سجّل الدخول للمتابعة إلى مساحتك.</p><label>البريد الإلكتروني<input name="email" type="email" autocomplete="email" required placeholder="name@example.com"></label><label>كلمة المرور<input name="password" type="password" autocomplete="current-password" required placeholder="كلمة المرور"></label><button class="btn btn-primary full" type="submit">دخول</button><button id="forgotBtn" class="link-btn" type="button">نسيت كلمة المرور؟</button></form>
+ </div>
+</section>
+<section id="appView" class="hidden">
+ <section id="homeView" class="welcome"><div><span class="eyebrow">OPPORTUNITY HUB COMMUNITY</span><h1 id="welcomeTitle">أهلًا بك في مجتمعنا</h1><p>اكتشف الفرص، اسأل، وتبادل المعرفة مع مجتمع Opportunity Hub.</p></div><div class="welcome-art"><img src="logo.svg" alt=""></div></section>
+ <div id="exploreHead" class="section-title"><div><span class="eyebrow">EXPLORE OUR COMMUNITY</span><h2>ابدأ من القسم المناسب لك</h2></div><p>اختر القسم لعرض الأسئلة أو طرح سؤال جديد.</p></div>
+ <div id="catGrid" class="category-grid">
+  <button class="category-card scholarship" data-category="scholarships"><span class="cat-icon"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span><small>01 / SCHOLARSHIPS</small><h3>المنح الدراسية</h3><p>اسأل عن المنح وشروط التقديم والتمويل.</p><b>استكشف القسم ←</b></button>
+  <button class="category-card courses" data-category="courses"><span class="cat-icon"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/><path d="M9 7h6"/></svg></span><small>02 / COURSES</small><h3>الكورسات</h3><p>استفسر عن الدورات والتعلم وتطوير المهارات.</p><b>استكشف القسم ←</b></button>
+  <button class="category-card volunteering" data-category="volunteering"><span class="cat-icon"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 6-8 11-8 11z"/></svg></span><small>03 / VOLUNTEERING</small><h3>التطوعات</h3><p>اسأل عن المبادرات والفرص التطوعية.</p><b>استكشف القسم ←</b></button>
+  <button class="category-card projects" data-category="projects"><span class="cat-icon"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg></span><small>04 / PROJECTS</small><h3>المشروعات</h3><p>ناقش الأفكار والمشروعات والبرامج.</p><b>استكشف القسم ←</b></button>
+ </div>
+ <section id="questionsView" class="questions-section hidden"><button id="backBtn" class="btn btn-outline back-btn" type="button">→ كل الأقسام</button><div class="section-title"><div><span class="eyebrow">COMMUNITY QUESTIONS</span><h2 id="questionsHeading">أسئلة المجتمع</h2></div><button id="askToggle" class="btn btn-green">＋ اطرح سؤالًا</button></div>
+ <form id="askForm" class="ask-form hidden"><label>القسم<select name="category" required><option value="scholarships">المنح الدراسية</option><option value="courses">الكورسات</option><option value="volunteering">التطوعات</option><option value="projects">المشروعات</option></select></label><label>سؤالك<textarea name="text" rows="3" maxlength="1200" required placeholder="اكتب سؤالك بوضوح..."></textarea></label><label class="chk"><input type="checkbox" name="share"><span>أسمح بنشر السؤال والرد داخل قسمي ليستفيد غيري (بدون اسمي)</span></label><button class="btn btn-primary" type="submit">إرسال السؤال</button></form>
+ <div class="qtabs"><button id="tabMine" class="on">أسئلتي</button><button id="tabCom">أسئلة المجتمع</button></div>
+ <div id="questionList" class="question-list"></div><p id="noQuestions" class="empty-message hidden">لا توجد أسئلة في هذا القسم حتى الآن. كن أول من يطرح سؤالًا.</p></section>
+</section>
+</main>
+<footer><div class="footer-brand"><img src="logo.svg" alt=""><b>OPPORTUNITY HUB</b></div><span>مجتمع المنح الدراسية والفرص التعليمية</span><span>LEARN · EXPLORE · GROW</span></footer>
+<div id="toast" class="toast" role="status"></div>
+</body>
+<script src=""></script><script src="common.js?v=4"></script><script src="site4.js"></script>
+</html>
