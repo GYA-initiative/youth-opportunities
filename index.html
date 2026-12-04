@@ -1,0 +1,47 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملتقى الفرص | مجتمع يساعد الشباب في المنح والوظائف</title>
+<meta name="description" content="مجتمع لمساعدة الشباب والبنات في المنح الدراسية والفرص الوظيفية. اسأل وهيجيلك رد من المشرفين.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="./"><i>✦</i> ملتقى الفرص</a><button class="btn ghost sm" onclick="go('login')">تسجيل الدخول</button></div></header>
+<main class="wrap">
+<section class="hero"><h1>اسأل عن <b>المنح</b> و<b>الوظائف</b><br>وإحنا معاك خطوة بخطوة</h1>
+<p>سجّل، ابعت سؤالك، وهييجيلك رد من مشرف.</p>
+<button class="btn" onclick="go('signup')" style="padding:13px 34px;font-size:17px">انضم الآن</button></section>
+<div class="secs"><div class="sec boys"><h3>قسم الشباب</h3><p>مساحة للشباب، يسألوا ويردّ عليهم مشرفين.</p></div><div class="sec girls"><h3>قسم البنات</h3><p>مساحة خاصة بالبنات، أسئلتها وردودها مش بتظهر لحد برّه القسم.</p></div></div>
+<div class="authcard" id="auth">
+<div class="tabs"><button id="tl" class="on" onclick="go('login')">دخول</button><button id="ts" onclick="go('signup')">حساب جديد</button></div>
+<form id="fl" onsubmit="return login(event)">
+<label class="f">الإيميل</label><input type="email" id="le" required autocomplete="email" dir="ltr">
+<label class="f">كلمة السر</label><input type="password" id="lp" required autocomplete="current-password" dir="ltr">
+<button class="btn full" id="lb">دخول</button></form>
+<form id="fs" onsubmit="return signup(event)" style="display:none">
+<label class="f">الاسم</label><input id="sn" required maxlength="60" autocomplete="name" placeholder="اسمك الأول والثاني">
+<label class="f">أنت</label><div class="gender"><label class="boy" id="gb"><input type="radio" name="g" value="boy" required>شاب</label><label class="girl" id="gg"><input type="radio" name="g" value="girl">بنت</label></div>
+<div class="row2"><div><label class="f">السن</label><input type="number" id="sa" min="10" max="60" inputmode="numeric" required></div><div><label class="f">المحافظة</label><input id="sg" maxlength="40" placeholder="مثال: الدقهلية"></div></div>
+<label class="f">مهتم بإيه؟</label><select id="si"><option value="both">المنح والوظائف</option><option value="scholarships">المنح الدراسية</option><option value="jobs">الوظائف</option></select>
+<label class="f">الإيميل</label><input type="email" id="se" required dir="ltr" autocomplete="email">
+<label class="f">كلمة السر (6 حروف على الأقل)</label><input type="password" id="sp" required minlength="6" dir="ltr" autocomplete="new-password">
+<button class="btn full" id="sb">إنشاء الحساب</button>
+<p class="note">بتدخل تلقائيًا على قسمك حسب اختيارك.</p></form>
+<div class="msg" id="m"></div></div>
+</main><footer>ملتقى الفرص · مجتمع لمساعدة الشباب</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="common.js"></script>
+<script>
+function go(w){const l=w==='login';$('#fl').style.display=l?'':'none';$('#fs').style.display=l?'none':'';$('#tl').classList.toggle('on',l);$('#ts').classList.toggle('on',!l);$('#m').className='msg';$('#auth').scrollIntoView({behavior:'smooth',block:'center'})}
+$$('input[name=g]').forEach(r=>r.onchange=()=>{$('#gb').classList.toggle('on',r.value==='boy'&&r.checked);$('#gg').classList.toggle('on',r.value==='girl'&&r.checked)});
+function say(t,ok){const m=$('#m');m.textContent=t;m.className='msg '+(ok?'ok':'err')}
+async function route(){const {data:{session}}=await sb.auth.getSession();if(!session)return;
+ const [{data:p},{data:s}]=await Promise.all([sb.from('yc_profiles').select('id').eq('id',session.user.id).maybeSingle(),sb.from('yc_staff').select('scope').eq('user_id',session.user.id).maybeSingle()]);
+ location.href=(s&&!p)?'admin.html':'app.html'}
+async function login(e){e.preventDefault();const b=$('#lb');b.disabled=true;
+ const {error}=await sb.auth.signInWithPassword({email:$('#le').value.trim(),password:$('#lp').value});
+ if(error){say(errAr(error));b.disabled=false;return false}await route();return false}
+async function signup(e){e.preventDefault();const b=$('#sb');b.disabled=true;
+ const g=$('input[name=g]:checked');if(!g){say('اختار شاب أو بنت');b.disabled=false;return false}
+ const {data,error}=await sb.auth.signUp({email:$('#se').value.trim(),password:$('#sp').value,options:{data:{yc_name:$('#sn').value.trim(),yc_gender:g.value,yc_age:$('#sa').value,yc_gov:$('#sg').value.trim(),yc_interest:$('#si').value}}});
+ if(error){say(errAr(error));b.disabled=false;return false}
+ if(!data.session){say('تم إنشاء الحساب. سجّل الدخول.',true);go('login');b.disabled=false;return false}
+ location.href='app.html';return false}
+route();
+</script></body></html>
