@@ -12,7 +12,7 @@ function loginView(msg){$('#root').innerHTML=`<div class="authcard" style="margi
  $('#f').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.signInWithPassword({email:$('#e').value.trim(),password:$('#p').value});if(error){$('#m').className='msg err';$('#m').textContent=errAr(error);return}start()}}
 async function start(){const {data:{session}}=await sb.auth.getSession();if(!session){loginView();return}
  const {data:s}=await sb.from('yc_staff').select('*').eq('user_id',session.user.id).maybeSingle();
- if(!s){await sb.auth.signOut();loginView('الحساب ده مش مشرف.');return}
+ if(!s){loginView('الحساب ده مش مشرف.');return}
  ST=s;$('#lo').style.display='';if(s.scope!=='all')F.section=s.scope;await draw();clearInterval(timer);timer=setInterval(()=>draw(true),30000)}
 async function draw(quiet){
  const {data:st}=await sb.rpc('yc_stats');if(!st){return}
