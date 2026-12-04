@@ -1,0 +1,48 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حسابي | ملتقى الفرص</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="./"><i>✦</i> ملتقى الفرص</a><button class="btn soft sm" onclick="out()">خروج</button></div></header>
+<main class="wrap" id="root"><div class="empty">جاري التحميل…</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="common.js"></script>
+<script>
+let ME=null,SEC='',TAB='ask';
+async function out(){await sb.auth.signOut();location.href='./'}
+async function init(){
+ const {data:{session}}=await sb.auth.getSession();if(!session){location.href='./';return}
+ const {data:p}=await sb.from('yc_profiles').select('*').eq('id',session.user.id).maybeSingle();
+ if(!p){completeProfile(session.user);return}
+ ME=p;SEC=p.gender==='boy'?'boys':'girls';await draw()}
+function completeProfile(u){$('#root').innerHTML=`<div class="authcard" style="margin-top:30px"><h2 style="margin-bottom:4px">كمّل بياناتك</h2><p class="note" style="text-align:right;margin:0 0 6px">محتاجين شوية بيانات عشان نحطك في القسم المناسب.</p>
+<label class="f">الاسم</label><input id="n" maxlength="60"><label class="f">أنت</label><div class="gender"><label class="boy" id="gb"><input type="radio" name="g" value="boy">شاب</label><label class="girl" id="gg"><input type="radio" name="g" value="girl">بنت</label></div>
+<div class="row2"><div><label class="f">السن</label><input type="number" id="a" min="10" max="60"></div><div><label class="f">المحافظة</label><input id="gv" maxlength="40"></div></div>
+<button class="btn full" id="sv">حفظ</button><div class="msg" id="m"></div></div>`;
+ $$('input[name=g]').forEach(r=>r.onchange=()=>{$('#gb').classList.toggle('on',r.value==='boy'&&r.checked);$('#gg').classList.toggle('on',r.value==='girl'&&r.checked)});
+ $('#sv').onclick=async()=>{const g=$('input[name=g]:checked'),n=$('#n').value.trim();if(!g||n.length<2){$('#m').className='msg err';$('#m').textContent='اكتب الاسم واختار شاب أو بنت';return}
+  const {error}=await sb.from('yc_profiles').insert({id:u.id,full_name:n,gender:g.value,age:+$('#a').value||null,governorate:$('#gv').value.trim()||null,interest:'both'});
+  if(error){$('#m').className='msg err';$('#m').textContent='حصلت مشكلة، جرّب تاني';return}init()}}
+async function draw(){
+ const {data:mine}=await sb.from('yc_questions').select('*').eq('user_id',ME.id).order('created_at',{ascending:false});
+ const ans=(mine||[]).filter(q=>q.status==='answered').length,open=(mine||[]).length-ans;
+ $('#root').innerHTML=`<div class="hello"><h2>أهلًا ${esc(ME.full_name.split(' ')[0])}</h2><span class="pill ${SEC}">${SECN[SEC]}</span></div>
+<div class="tiles"><div class="tile"><span>أسئلتي</span><b>${(mine||[]).length}</b></div><div class="tile"><span>اتردّ عليها</span><b>${ans}</b></div><div class="tile"><span>مستنية رد</span><b>${open}</b></div></div>
+<div class="tabs"><button id="t-ask">سؤال جديد</button><button id="t-mine">أسئلتي</button><button id="t-com">أسئلة القسم</button></div><div id="pane"></div>`;
+ ['ask','mine','com'].forEach(t=>$('#t-'+t).onclick=()=>{TAB=t;pane(mine)});pane(mine)}
+async function pane(mine){['ask','mine','com'].forEach(t=>$('#t-'+t).classList.toggle('on',t===TAB));const P=$('#pane');
+ if(TAB==='ask'){P.innerHTML=`<div class="card"><label class="f" style="margin-top:0">النوع</label><select id="qc"><option value="scholarship">منحة دراسية</option><option value="job">وظيفة</option><option value="training">تدريب / كورس</option><option value="other">أخرى</option></select>
+<label class="f">عنوان السؤال</label><input id="qt" maxlength="150" placeholder="مثال: إزاي أقدّم على منحة تركيا؟">
+<label class="f">التفاصيل (اختياري)</label><textarea id="qb" maxlength="2000" placeholder="اكتب أي معلومات تساعد المشرف يرد عليك بدقة"></textarea>
+<label class="chk"><input type="checkbox" id="qs"><span>أسمح بنشر السؤال والرد جوه ${SECN[SEC]} عشان غيري يستفيد (من غير اسمي)</span></label>
+<button class="btn full" id="qsend">إرسال السؤال</button><div class="msg" id="m"></div></div>`;
+  $('#qsend').onclick=async()=>{const t=$('#qt').value.trim();if(t.length<5){$('#m').className='msg err';$('#m').textContent='اكتب عنوان واضح للسؤال';return}
+   $('#qsend').disabled=true;const {error}=await sb.from('yc_questions').insert({user_id:ME.id,section:SEC,category:$('#qc').value,title:t,body:$('#qb').value.trim()||null,share_public:$('#qs').checked});
+   if(error){$('#m').className='msg err';$('#m').textContent='حصلت مشكلة، جرّب تاني';$('#qsend').disabled=false;return}toast('وصل سؤالك، هيجيلك رد قريب');TAB='mine';draw()}}
+ else if(TAB==='mine'){P.innerHTML=(mine||[]).length?mine.map(q=>qcard(q,true)).join(''):'<div class="empty">لسه ما بعتّش أسئلة.</div>';$$('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('تحذف السؤال؟'))return;await sb.from('yc_questions').delete().eq('id',b.dataset.del);draw()})}
+ else{const {data}=await sb.from('yc_questions').select('*').eq('section',SEC).eq('share_public',true).eq('status','answered').neq('user_id',ME.id).order('answered_at',{ascending:false}).limit(50);
+  P.innerHTML=(data||[]).length?data.map(q=>qcard(q,false)).join(''):'<div class="empty">لسه مفيش أسئلة منشورة في القسم.</div>'}}
+function qcard(q,own){return `<div class="card"><div class="meta"><span class="pill cat">${CATS[q.category]||''}</span><span class="pill ${q.status}">${q.status==='answered'?'اتردّ عليه':'مستني رد'}</span><small style="color:var(--mute);margin-right:auto">${ago(q.created_at)}</small></div>
+<h3>${esc(q.title)}</h3>${q.body?`<p class="body">${esc(q.body)}</p>`:''}
+${q.status==='answered'?`<div class="ans"><small>رد ${esc(q.answered_by||'المشرف')}</small><p>${esc(q.answer)}</p></div>`:''}
+${own&&q.status==='open'?`<div style="margin-top:10px"><button class="btn danger sm" data-del="${q.id}">حذف</button></div>`:''}</div>`}
+init();
+</script></body></html>
